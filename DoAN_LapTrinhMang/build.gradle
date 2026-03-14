@@ -1,0 +1,53 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'net.monitor'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Pcap4J for packet capture
+    implementation 'org.pcap4j:pcap4j-core:1.8.2'
+    implementation 'org.pcap4j:pcap4j-packetfactory-static:1.8.2'
+    
+    // JFreeChart for charts
+    implementation 'org.jfree:jfreechart:1.5.3'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+    
+    // Database connectivity (optional)
+    implementation 'com.zaxxer:HikariCP:5.0.1'
+    implementation 'com.microsoft.sqlserver:mssql-jdbc:12.2.0.jre8'
+}
+
+application {
+    mainClass = 'net.monitor.ui.DashboardFrame'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Create a runnable JAR
+jar {
+    manifest {
+        attributes 'Main-Class': 'net.monitor.ui.DashboardFrame'
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
